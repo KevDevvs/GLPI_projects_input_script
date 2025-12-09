@@ -21,14 +21,27 @@ def main():
         if excel_infos is None:
             exit()
         
-        glpi_session = glpi_init_session()
-        if glpi_session is None:
+        glpi_session_headers = glpi_init_session()
+        if glpi_session_headers is None:
             exit()
         
-        # for task in excel_infos:
-        #     project_id = create_project(glpi_session, excel_infos[task]['project_name'])
-        #     if project_id is None:
-        #         raise ValueError(f"Failed to create project for task: {task}")
+        last_project=""
+        project_id=""
+        for task in excel_infos:
+           
+            if task['project_name']==last_project:
+                status = 'Log'
+                description = f'Project already processed in previous row: {task["project_name"]}'
+                print(f'{module_name} - {status} - {description}')
+                
+                task['project_id'] = project_id
+            else:
+                project_id = create_project(glpi_session_headers, task['project_name'])
+                if project_id is None:
+                    exit()
+
+                task['project_id'] = project_id
+                last_project=task['project_name']
 
 
 
@@ -39,8 +52,8 @@ def main():
 
     finally:
 
-        if 'glpi_session' in locals() and glpi_session is not None:
-            glpi_kill_session(glpi_session)
+        if 'glpi_session_headers' in locals() and glpi_session_headers is not None:
+            glpi_kill_session(glpi_session_headers)
 
         status = "Finish_Process"
         description = 'The process has finished'
