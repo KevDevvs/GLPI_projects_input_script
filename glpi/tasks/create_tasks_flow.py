@@ -18,40 +18,47 @@ def create_tasks_flow(glpi_session_headers, task_infos, strategy_task_validation
 
         # Create strategy objective task if not validated
         if not strategy_task_validation:
-            search_strategy_task_id = search_tasks(glpi_session_headers, 
-                                                   task_infos['strategy_objective'], task_infos['project_id'])
-            if search_strategy_task_id is not None:
-                strategy_objective_id = search_strategy_task_id
-                task_infos['strategy_objective_id'] = strategy_objective_id
+
+            # search_strategy_task_id = search_tasks(glpi_session_headers, 
+            #                                        task_infos['strategy_objective'], task_infos['project_id'])
+            # if search_strategy_task_id is not None:
+            #     strategy_objective_id = search_strategy_task_id
+            #     task_infos['strategy_objective_id'] = strategy_objective_id
                 
-                print(f'{module_name} - Log - Strategy objective task already exists with ID: {strategy_objective_id}')
-            else:
-                strategy_objective_id = create_strategy_task(glpi_session_headers, task_infos)
-                if strategy_objective_id is None:
-                    raise Exception('Failed to create strategy objective task')
-                task_infos['strategy_objective_id'] = strategy_objective_id
+            #     print(f'{module_name} - Log - Strategy objective task already exists with ID: {strategy_objective_id}')
+            # else:
+
+            strategy_objective_id = create_strategy_task(glpi_session_headers, task_infos)
+            if strategy_objective_id is None:
+                raise Exception('Failed to create strategy objective task')
+            task_infos['strategy_objective_id'] = strategy_objective_id
+
         else:
             strategy_objective_id = task_infos['strategy_objective_id']
 
         # Create tatic task if not validated
         if not tatic_task_validation:
-            search_tatic_task_id = search_tasks(glpi_session_headers, 
-                                               task_infos['tatic_task_name'], task_infos['project_id'])
-            if search_tatic_task_id is not None:
-                tatic_task_id = search_tatic_task_id
-                task_infos['tatic_task_id'] = tatic_task_id
                 
-                print(f'{module_name} - Log - Tatic task already exists with ID: {tatic_task_id}')
-            else:
-                tatic_task_id = create_tatic_task(glpi_session_headers, task_infos, strategy_objective_id)
-                if tatic_task_id is None:
-                    raise Exception('Failed to create tatic task')
-                task_infos['tatic_task_id'] = tatic_task_id
+            # search_tatic_task_id = search_tasks(glpi_session_headers, 
+            #                                    task_infos['tatic_task_name'], task_infos['project_id'])
+            # if search_tatic_task_id is not None:
+            #     tatic_task_id = search_tatic_task_id
+            #     task_infos['tatic_task_id'] = tatic_task_id
+                
+            #     print(f'{module_name} - Log - Tatic task already exists with ID: {tatic_task_id}')
+            # else:
+
+            tatic_task_id = create_tatic_task(glpi_session_headers, task_infos, strategy_objective_id)
+            if tatic_task_id is None:
+                raise Exception('Failed to create tatic task')
+            task_infos['tatic_task_id'] = tatic_task_id
         else:
             tatic_task_id = task_infos['tatic_task_id']
 
         if strategy_objective_id is None or tatic_task_id is None:
             print(f'{module_name} - Error - One or more task IDs are None')
+
+        
 
         return strategy_objective_id, tatic_task_id
     except Exception as e:
