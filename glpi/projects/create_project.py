@@ -1,6 +1,6 @@
 import requests
 from glpi.projects.search_project_by_name import search_project_by_name
-from helper.read_config import GLPI_API_URL, GLPI_TIMEOUT, GLPI_VERIFY_SSL
+from helper.read_config import GLPI_API_URL, GLPI_TIMEOUT, GLPI_VERIFY_SSL, GLPI_
 
 module_name = 'create_project.py'
 
@@ -21,9 +21,12 @@ def create_project(glpi_session_headers, project_name):
             "input": [{
                 'name': project_name,
                 'entities_id': 0,  # Entidade raiz
-                'is_recursive': 1,
+                'is_recursive': 0,
                 'projectstates_id': 1,  # Estado ativo
-                'comment': f'Project created automatically via API'
+                'comment': f'Project created automatically via API',
+                'priority': 3,  # Default priority
+                'auto_percent_done': 1,  # Ativa o percentual automático
+                'project_id': GLPI_PROJECT_GERAL_ID
             }]
         }
 

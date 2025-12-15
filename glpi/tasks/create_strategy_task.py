@@ -15,8 +15,10 @@ def create_strategy_task(glpi_session_headers, task_infos):
             "input": [{
                 'name': task_infos['strategy_objective'],
                 'projects_id': task_infos['project_id'],
-                'tasktypes_id': 1,  # Tipo Estratégica
-                'taskstates_id': 1,  # Estado ativo
+                'projecttasktypes_id': 2,  # Tipo Estratégica
+                'priority': task_infos.get('priority', 3),  # Default priority if not provided
+                'projectstates_id': 1,  # Estado ativo
+                'auto_percent_done': 1,  # Ativa o percentual automático
             }]
         }
 

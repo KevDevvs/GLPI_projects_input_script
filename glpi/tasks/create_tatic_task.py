@@ -10,17 +10,18 @@ def create_tatic_task(glpi_session_headers, task_infos, strategy_objective_id):
     try:
         print(f'{module_name} - Log - Creating tatic task with name: "{task_infos["tatic_task_name"]}"')
 
-        comment = f'Como:\n{task_infos["tatic_task_why"]}\n\nComo:\n{task_infos["tatic_task_how"]}\n\nOnde:\n{task_infos["tatic_task_where"]}'
+        comment = f'Por que:\n{task_infos["tatic_task_why"]}\n\nComo:\n{task_infos["tatic_task_how"]}\n\nOnde:\n{task_infos["tatic_task_where"]}'
 
         payload = {
             "input": [{
                 'name': task_infos['tatic_task_name'],
                 'projects_id': task_infos['project_id'],
-                'parenttasks_id': strategy_objective_id,
+                'projecttasks_id': strategy_objective_id,
                 'entities_id': 0,  # Entidade raiz
-                'is_recursive': 1,
-                'taskstates_id': 1,  # Estado ativo
-                'comment': comment
+                'projectstates_id': 1,  # Estado new
+                'comment': comment,
+                'projecttasktypes_id': 3,  # Tipo Tatica
+                'auto_percent_done': 1,  # Ativa o percentual automático
             }]
         }
 
